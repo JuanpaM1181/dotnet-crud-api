@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/juanpa/Projects/dotnet-crud-api/dotnet-crud-api.csproj": {}
+  },
+  "projects": {
+    "/home/juanpa/Projects/dotnet-crud-api/dotnet-crud-api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/juanpa/Projects/dotnet-crud-api/dotnet-crud-api.csproj",
+        "projectName": "dotnet-crud-api",
+        "projectPath": "/home/juanpa/Projects/dotnet-crud-api/dotnet-crud-api.csproj",
+        "packagesPath": "/home/juanpa/.nuget/packages/",
+        "outputPath": "/home/juanpa/Projects/dotnet-crud-api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/juanpa/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.OpenApi": {
+              "target": "Package",
+              "version": "[9.0.17, )"
+            },
+            "Microsoft.EntityFrameworkCore.InMemory": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/home/juanpa/.local/share/mise/dotnet-root/sdk/9.0.315/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
