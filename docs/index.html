@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game CRUD - Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --surface2: #242424;
+      --border: #2e2e2e;
+      --text: #e4e4e4;
+      --text-muted: #888;
+      --accent: #6c9bff;
+      --radius: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Inter", -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+    header p { color: var(--text-muted); font-size: 0.9rem; }
+    header .badge {
+      display: inline-block;
+      background: rgba(108,155,255,0.12);
+      color: var(--accent);
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 100px;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .form-row input {
+      flex: 1;
+      min-width: 140px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    .form-row input::placeholder { color: var(--text-muted); }
+    .form-row input:focus { outline: none; border-color: var(--accent); }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .checkbox-label input { width: auto; min-width: auto; }
+
+    .btn {
+      background: var(--accent);
+      color: #0f0f0f;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn:hover { background: #8ab0ff; }
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-danger:hover { border-color: #ff6b6b; color: #ff6b6b; }
+
+    .empty {
+      text-align: center;
+      padding: 48px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tbody td {
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr:hover td { background: var(--surface); }
+    .completed { color: #4ade80; }
+    .incomplete { color: var(--text-muted); }
+    .actions { display: flex; gap: 6px; }
+    .year { color: var(--text-muted); font-size: 0.8rem; }
+
+    .edit-input {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Game Collection API</h1>
+      <p>Demo del backend CRUD &mdash; <span class="badge">Backend por Juan Pablo Castañeda</span></p>
+    </header>
+
+    <div class="form-row">
+      <input id="f-title" placeholder="Title" />
+      <input id="f-genre" placeholder="Genre" />
+      <input id="f-platform" placeholder="Platform" />
+      <input id="f-year" placeholder="Year" type="number" />
+      <label class="checkbox-label">
+        <input id="f-done" type="checkbox" /> Completed
+      </label>
+      <button class="btn" onclick="addGame()">Add Game</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Genre</th>
+          <th>Platform</th>
+          <th>Year</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p id="empty" class="empty">No games yet. Add one above.</p>
+  </div>
+
+  <footer>
+    <a href="https://github.com/JuanpaM1181/dotnet-crud-api">Repositorio (backend)</a> &middot; Interfaz demo independiente
+  </footer>
+
+  <script>
+    let games = JSON.parse(localStorage.getItem("games") || "[]");
+    let editingId = null;
+
+    function save() {
+      localStorage.setItem("games", JSON.stringify(games));
+      render();
+    }
+
+    function render() {
+      const tbody = document.getElementById("tbody");
+      const empty = document.getElementById("empty");
+      if (games.length === 0) {
+        tbody.innerHTML = "";
+        empty.style.display = "block";
+        return;
+      }
+      empty.style.display = "none";
+
+      tbody.innerHTML = games.map(g => {
+        const isEdit = editingId === g.id;
+        return `<tr>
+          <td>${isEdit ? `<input class="edit-input" id="e-title" value="${esc(g.title)}" />` : esc(g.title)}</td>
+          <td>${isEdit ? `<input class="edit-input" id="e-genre" value="${esc(g.genre)}" />` : esc(g.genre)}</td>
+          <td>${isEdit ? `<input class="edit-input" id="e-platform" value="${esc(g.platform)}" />` : esc(g.platform)}</td>
+          <td class="year">${isEdit ? `<input class="edit-input" id="e-year" value="${g.releaseYear}" type="number" />` : g.releaseYear}</td>
+          <td class="${g.isCompleted ? "completed" : "incomplete"}">${g.isCompleted ? "Done" : "Pending"}</td>
+          <td class="actions">
+            ${isEdit
+              ? `<button class="btn btn-sm" onclick="saveEdit(${g.id})">Save</button><button class="btn btn-sm btn-danger" onclick="cancelEdit()">Cancel</button>`
+              : `<button class="btn btn-sm" onclick="editGame(${g.id})">Edit</button><button class="btn btn-sm btn-danger" onclick="deleteGame(${g.id})">Delete</button>`
+            }
+          </td>
+        </tr>`;
+      }).join("");
+    }
+
+    function addGame() {
+      const title = document.getElementById("f-title").value.trim();
+      const genre = document.getElementById("f-genre").value.trim();
+      const platform = document.getElementById("f-platform").value.trim();
+      const year = parseInt(document.getElementById("f-year").value) || 0;
+      const done = document.getElementById("f-done").checked;
+
+      if (!title) return;
+
+      games.push({
+        id: Date.now(),
+        title, genre, platform,
+        releaseYear: year,
+        isCompleted: done,
+      });
+
+      document.getElementById("f-title").value = "";
+      document.getElementById("f-genre").value = "";
+      document.getElementById("f-platform").value = "";
+      document.getElementById("f-year").value = "";
+      document.getElementById("f-done").checked = false;
+      save();
+    }
+
+    function editGame(id) {
+      editingId = id;
+      render();
+    }
+
+    function saveEdit(id) {
+      const g = games.find(x => x.id === id);
+      if (!g) return;
+      const title = document.getElementById("e-title")?.value.trim();
+      if (!title) return;
+      g.title = title;
+      g.genre = document.getElementById("e-genre")?.value || "";
+      g.platform = document.getElementById("e-platform")?.value || "";
+      g.releaseYear = parseInt(document.getElementById("e-year")?.value) || 0;
+      editingId = null;
+      save();
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      render();
+    }
+
+    function deleteGame(id) {
+      games = games.filter(g => g.id !== id);
+      if (editingId === id) editingId = null;
+      save();
+    }
+
+    function esc(s) {
+      const d = document.createElement("div");
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    render();
+  </script>
+</body>
+</html>
